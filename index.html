@@ -172,6 +172,77 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,s
 @media(max-width:620px){.sp-speaker{grid-template-columns:34% 1fr;min-height:190px}.sp-speaker-photo{min-height:190px}.sp-giving{grid-template-columns:1fr;text-align:center}.sp-giving-number{white-space:normal}.special-banner{border-radius:0}}
 @media(prefers-reduced-motion:reduce){.sp-ticker-track{animation:none;white-space:normal}.special-banner *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
+
+/* CONSISTENT BANNER CANVAS: every template uses the same 4:1 frame. */
+.banner,.special-banner{
+  width:100% !important;
+  max-width:1000px !important;
+  aspect-ratio:4 / 1 !important;
+  height:auto !important;
+  min-height:0 !important;
+  box-sizing:border-box !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  overflow:hidden !important;
+}
+.banner{align-items:stretch;}
+.banner .logo{height:100%;max-height:100%;min-height:0;box-sizing:border-box;}
+.banner .logo img{max-height:100%;max-width:100%;object-fit:contain;}
+.banner .rest{height:100%;min-height:0;overflow:hidden;}
+.banner:not(.lay-tv) .rest .ln{height:auto !important;min-height:0;flex:1 1 0;}
+.banner.lay-card{max-width:1000px !important;}
+.banner.lay-card .logo{flex:0 0 28%;height:100%;padding:8px;}
+.banner.lay-card .logo img{height:auto !important;max-height:100%;max-width:100%;}
+.banner.lay-card .ln{height:auto !important;min-height:0;flex:1 1 0;font-size:clamp(10px,2.2vw,22px) !important;}
+.banner.lay-tv .tvgrid{height:100%;min-height:0;overflow:hidden;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto;}
+.banner.lay-tv .tvphoto{height:100% !important;min-height:0;align-self:stretch;}
+.banner.lay-tv .tvphoto img,.banner.lay-tv .ph0{height:100%;max-height:100%;object-fit:cover;}
+.banner.lay-tv .tvlogo,.banner.lay-tv .tvlogo2{min-height:0;overflow:hidden;}
+.banner.lay-tv .tvlogo img,.banner.lay-tv .tvlogo2 img{max-height:100%;max-width:100%;object-fit:contain;}
+.special-banner{display:flex;align-items:stretch;}
+.special-banner.sp-fullscreen,.special-banner.sp-scripture,.special-banner.sp-countdown{min-height:0 !important;height:100%;padding:clamp(8px,2.2vw,28px);}
+.special-banner.sp-speaker{min-height:0 !important;height:100%;grid-template-columns:minmax(0,27%) minmax(0,1fr);}
+.special-banner.sp-speaker.sp-split{min-height:0 !important;grid-template-columns:minmax(0,44%) minmax(0,1fr);}
+.special-banner .sp-speaker-photo{height:100%;min-height:0;max-height:100%;}
+.special-banner .sp-speaker-copy{min-width:0;min-height:0;padding:clamp(8px,2vw,24px);overflow:hidden;}
+.special-banner.sp-ticker{min-height:0 !important;height:100%;}
+.special-banner.sp-giving{min-height:0 !important;height:100%;padding:clamp(8px,2vw,24px);grid-template-columns:minmax(0,1fr) auto;}
+.special-banner .sp-title{font-size:clamp(16px,4.2vw,54px);margin:clamp(3px,.7vw,10px) 0;}
+.special-banner .sp-body{font-size:clamp(11px,1.8vw,23px);}
+.special-banner .sp-countdown-clock{font-size:clamp(24px,7vw,88px);}
+.special-banner .sp-logo{max-height:28%;height:auto;width:auto;}
+@media(max-width:620px){
+  .special-banner.sp-speaker{grid-template-columns:34% minmax(0,1fr);}
+  .special-banner.sp-speaker.sp-split{grid-template-columns:40% minmax(0,1fr);}
+  .special-banner.sp-giving{grid-template-columns:minmax(0,1fr) auto;}
+  .special-banner .sp-title{font-size:clamp(13px,4vw,28px);}
+  .special-banner .sp-body{font-size:clamp(9px,2vw,14px);}
+  .special-banner .sp-giving-number{font-size:clamp(10px,2.8vw,20px);padding:6px 8px;white-space:normal;}
+}
+
+
+/* EXTRA-COMPACT PROFESSIONAL TV BANNER SIZE: consistent broadcast-style frame. */
+.banner,.special-banner{
+  width:min(100%,700px) !important;
+  max-width:700px !important;
+  aspect-ratio:4 / 1 !important;
+  height:auto !important;
+  min-height:0 !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  overflow:hidden !important;
+}
+/* Keep the professional speaker/TV composition intact inside the smaller frame. */
+.special-banner.sp-speaker{display:grid !important;grid-template-columns:minmax(0,27%) minmax(0,1fr) !important;}
+.special-banner.sp-speaker.sp-split{grid-template-columns:minmax(0,40%) minmax(0,1fr) !important;}
+.banner.lay-tv .tvgrid{height:100% !important;min-height:0 !important;overflow:hidden !important;}
+.banner.lay-tv .tvtag{font-size:clamp(6px,1vw,10px) !important;padding:1px 8px !important;}
+.banner.lay-tv .tvtime{font-size:clamp(6px,1vw,10px) !important;padding:0 7px !important;}
+@media(max-width:620px){
+  .banner,.special-banner{width:100% !important;max-width:100% !important;aspect-ratio:4 / 1 !important;}
+  .special-banner.sp-speaker{grid-template-columns:34% minmax(0,1fr) !important;}
+  .special-banner.sp-speaker.sp-split{grid-template-columns:40% minmax(0,1fr) !important;}
+}
 </style>
 </head>
 <body>
@@ -452,7 +523,7 @@ var PRESETS={
 };
 function g_preset(v){var p=PRESETS[v]||PRESETS.base;["l1","l2","l3"].forEach(function(k){if(p[k])Object.assign(C[k],p[k]);});C.template=v;if(p.layout)C.layout=p.layout;if(p.tag!==undefined)C.tag=p.tag;if(p.clock!==undefined)C.clock=p.clock;C.details=C.details||{};if(v==="scripture"){C.details.scriptureBook=C.details.scriptureBook||"PSALM";C.details.scriptureReference=C.details.scriptureReference||"PSALM 23:1";C.details.scriptureText=C.details.scriptureText||"The Lord is my shepherd; I shall not want.";}if(v==="countdown"){C.details.countdownHeading=C.details.countdownHeading||"SERVICE STARTS IN";C.details.countdownFooter=C.details.countdownFooter||"NEW DISCIPLESHIP CHAPEL GITIRI";}if(v==="giving"){C.details.givingMethod=C.details.givingMethod||"M-PESA";C.details.givingNumber=C.details.givingNumber||"0723950812";}}
 function rotationKeys(){
-  var all=Object.keys(PRESETS),chosen=Array.isArray(C.rotateBanners)?C.rotateBanners.filter(function(k){return PRESETS[k];}):all.slice();
+  var all=Object.keys(PRESETS),chosen=Array.isArray(C.rotateBanners)?C.rotateBanners.filter(function(k){return PRESETS[k];}):[(C.template&&PRESETS[C.template])?C.template:"base"];
   return chosen;
 }
 function showRotationDesign(step){
@@ -750,33 +821,42 @@ function buildPanel(){
   }
   /* ---------- additional broadcast tools ---------- */
   panel.appendChild(el("h4",null,"More broadcast tools"));
-  field(panel,"Automatically rotate selected banner designs","checkbox",function(){return !!C.autoRotate;},function(v){C.autoRotate=v;startBannerRotation();});
-  field(panel,"Rotate design every (seconds)","number",function(){return C.rotateSecs||20;},function(v){C.rotateSecs=Math.max(5,v||20);startBannerRotation();},{min:5,max:600,step:5});
-  panel.appendChild(el("h4",null,"Choose banners to include in rotation"));
+  var autoLab=el("label","chk","Automatically rotate selected banner designs"),autoCb=el("input");
+  autoCb.type="checkbox";autoCb.checked=!!C.autoRotate;autoLab.insertBefore(autoCb,autoLab.firstChild);panel.appendChild(autoLab);
+  var rotateSetup=el("div","banner-fields");rotateSetup.style.display=C.autoRotate?"block":"none";panel.appendChild(rotateSetup);
+  autoCb.onchange=function(){
+    C.autoRotate=autoCb.checked;
+    if(C.autoRotate&&!Array.isArray(C.rotateBanners))C.rotateBanners=[(C.template&&PRESETS[C.template])?C.template:"base"];
+    rotateSetup.style.display=C.autoRotate?"block":"none";
+    if(C.autoRotate){var note=rotateSetup.querySelector(".rotation-instruction");if(note)note.textContent="Choose the banner types you want to appear. Only checked types will rotate; unchecked types will never be shown by automatic rotation.";}
+    pushHistory();startBannerRotation();
+  };
+  field(rotateSetup,"Rotate design every (seconds)","number",function(){return C.rotateSecs||20;},function(v){C.rotateSecs=Math.max(5,v||20);startBannerRotation();},{min:5,max:600,step:5});
+  rotateSetup.appendChild(el("h4",null,"Choose only the banner types you want to rotate"));
   var rotatePick=el("div","banner-fields");
-  var rotateKeys=Array.isArray(C.rotateBanners)?C.rotateBanners:Object.keys(PRESETS);
+  var rotateKeys=Array.isArray(C.rotateBanners)?C.rotateBanners:[(C.template&&PRESETS[C.template])?C.template:"base"];
   var rotateNames={base:"Classic three-bar",tv:"Professional TV",person:"Speaker photo",lowerthird:"Lower third",fullscreen:"Full-screen announcement",split:"Split-screen speaker",ticker:"Scrolling ticker",countdown:"Countdown",scripture:"Scripture verse",events:"Church events",guest:"Guest speaker",giving:"Giving / offering",live:"LIVE NOW",celebration:"Birthday / celebration",social:"Social media"};
   Object.keys(PRESETS).forEach(function(k){
     var lab=el("label","chk",rotateNames[k]||k),cb=el("input");cb.type="checkbox";cb.checked=rotateKeys.indexOf(k)>=0;
     cb.onchange=function(){
-      var a=Array.isArray(C.rotateBanners)?C.rotateBanners.slice():Object.keys(PRESETS);
+      var a=Array.isArray(C.rotateBanners)?C.rotateBanners.slice():[(C.template&&PRESETS[C.template])?C.template:"base"];
       if(cb.checked){if(a.indexOf(k)<0)a.push(k);}else{a=a.filter(function(x){return x!==k;});}
-      C.rotateBanners=a;order=rotationKeys();drawOrder();startBannerRotation();
+      C.rotateBanners=a;if(a.length&&a.indexOf(C.template)<0){g_preset(a[0]);renderBanner();}order=rotationKeys();drawOrder();startBannerRotation();
     };
     lab.insertBefore(cb,lab.firstChild);rotatePick.appendChild(lab);
   });
-  panel.appendChild(rotatePick);
-  panel.appendChild(el("div","hint","Select two or more designs for a changing rotation. The selected designs and timing are saved with your banner settings."));
+  rotateSetup.appendChild(rotatePick);
+  var rotHint=el("div","hint rotation-instruction","Choose at least two banner types. Only checked types will rotate; unchecked types will not be displayed by automatic rotation. Save/publish after choosing.");rotateSetup.appendChild(rotHint);
   var rotBtn=g_btn("Start / refresh banner rotation","sec",function(){
     if(rotationKeys().length<2){alert("Select at least two banner designs to rotate.");return;}
     C.autoRotate=true;startBannerRotation();
     alert("Automatic banner rotation started. Save/publish the settings for the live display.");
-  });panel.appendChild(rotBtn);
+  });rotateSetup.appendChild(rotBtn);
   var orderBox=el("div","banner-fields");orderBox.appendChild(el("strong",null,"Rotation order (drag to rearrange)"));
   var orderList=el("div");var order=rotationKeys();
   function drawOrder(){orderList.innerHTML="";order.forEach(function(k){var it=el("div","rotate-order-item",rotateNames[k]||k);it.draggable=true;it.dataset.key=k;var tm=el("input");tm.type="number";tm.min="5";tm.max="600";tm.step="5";tm.title="Seconds for this banner";tm.style.width="76px";tm.value=(C.rotateDurations&&C.rotateDurations[k])||C.rotateSecs||20;tm.onchange=function(){C.rotateDurations=C.rotateDurations||{};C.rotateDurations[k]=Math.max(5,Number(tm.value)||20);scheduleRotation();};it.appendChild(tm);it.addEventListener("dragstart",function(e){it.classList.add("dragging");e.dataTransfer.setData("text/plain",k);});it.addEventListener("dragend",function(){it.classList.remove("dragging");});it.addEventListener("dragover",function(e){e.preventDefault();});it.addEventListener("drop",function(e){e.preventDefault();var from=e.dataTransfer.getData("text/plain"),to=k;if(from===to)return;var a=order.indexOf(from),b=order.indexOf(to);if(a<0||b<0)return;order.splice(a,1);order.splice(b,0,from);C.rotateBanners=order.slice();drawOrder();scheduleRotation();});orderList.appendChild(it);});}
-  drawOrder();orderBox.appendChild(orderList);panel.appendChild(orderBox);
-  field(panel,"Choose random rotation instead of this order","checkbox",function(){return !!C.rotateRandom;},function(v){C.rotateRandom=v;scheduleRotation();});
+  drawOrder();orderBox.appendChild(orderList);rotateSetup.appendChild(orderBox);
+  field(rotateSetup,"Choose random rotation instead of this order","checkbox",function(){return !!C.rotateRandom;},function(v){C.rotateRandom=v;scheduleRotation();});
   var historyControls=el("div","rotate-tools");
   historyControls.appendChild(g_btn("Undo edit","sec",function(){restoreHistory(-1);}));
   historyControls.appendChild(g_btn("Redo edit","sec",function(){restoreHistory(1);}));
@@ -787,7 +867,7 @@ function buildPanel(){
   rotControls.appendChild(g_btn("Pause rotation","sec",function(){rotatePaused=true;if(rotateTimer)clearTimeout(rotateTimer);rotateTimer=null;}));
   rotControls.appendChild(g_btn("Resume rotation","sec",function(){rotatePaused=false;scheduleRotation();}));
   rotControls.appendChild(g_btn("Full screen","sec",function(){var d=document.documentElement;if(d.requestFullscreen)d.requestFullscreen().catch(function(){});else if(d.webkitRequestFullscreen)d.webkitRequestFullscreen();}));
-  panel.appendChild(rotControls);
+  rotateSetup.appendChild(rotControls);
   panel.appendChild(el("h4",null,"Emergency announcement override"));
   field(panel,"Emergency message","textarea",function(){return C.emergencyText||"";},function(v){C.emergencyText=v;renderEmergency();});
   field(panel,"Show emergency announcement","checkbox",function(){return !!C.emergencyActive;},function(v){C.emergencyActive=v;renderEmergency();});
