@@ -243,6 +243,28 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,s
   .special-banner.sp-speaker{grid-template-columns:34% minmax(0,1fr) !important;}
   .special-banner.sp-speaker.sp-split{grid-template-columns:40% minmax(0,1fr) !important;}
 }
+
+/* BROADCAST-SCALE BANNERS: fill the stream width with a shallow TV lower-third.
+   1280px stream -> 145px high; 1920px stream -> 153px high. */
+.banner,.special-banner{
+  width:100% !important;
+  max-width:1920px !important;
+  height:clamp(145px,calc(1.25vw + 129px),153px) !important;
+  min-height:clamp(145px,calc(1.25vw + 129px),153px) !important;
+  max-height:153px !important;
+  aspect-ratio:auto !important;
+  box-sizing:border-box !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  overflow:hidden !important;
+}
+.banner.lay-tv{height:clamp(145px,calc(1.25vw + 129px),153px) !important;}
+.banner.lay-tv .tvgrid{height:100% !important;min-height:0 !important;overflow:hidden !important;}
+.banner .logo,.banner .rest,.banner .tvphoto,.banner .tvlogo,.banner .tvlogo2,
+.special-banner .sp-speaker-photo,.special-banner .sp-speaker-copy{min-height:0 !important;max-height:100% !important;}
+@media(max-width:620px){
+  .banner,.special-banner{width:100% !important;max-width:100% !important;height:145px !important;min-height:145px !important;max-height:145px !important;}
+}
 </style>
 </head>
 <body>
