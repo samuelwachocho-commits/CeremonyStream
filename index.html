@@ -285,6 +285,91 @@ div.banner .ph-wrap img.phbg{position:absolute !important;inset:0;width:100% !im
 div.banner .ph-wrap img.phfg{position:relative;z-index:1;display:block;width:100% !important;height:100% !important;max-width:none !important;object-fit:contain !important;}
 .special-banner .sp-photo-wrap{align-self:stretch;}
 .special-banner div.sp-speaker-photo{aspect-ratio:4/5;}
+
+/* ===== DISTINCT BANNER DESIGNS + AUTO-FIT ===== */
+.sp-fit{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:0;overflow:hidden;height:100%;box-sizing:border-box}
+.sp-fit>*{flex-shrink:0}
+.sp-photo-ph{display:grid;place-items:center;aspect-ratio:4/5;height:100%;background:rgba(255,255,255,.15);font-weight:900;letter-spacing:.08em;font-size:10px;text-align:center;box-sizing:border-box}
+.special-banner.has-logo div.sp-fit:last-of-type{padding-right:clamp(64px,11%,140px)}
+.special-banner.sp-giving.has-logo .giv-copy{padding-left:clamp(64px,11%,140px)}
+.special-banner.sp-giving .sp-logo{right:auto;left:1.5%}
+.special-banner.sp-fullscreen .fs-copy,.special-banner.sp-countdown .cd-copy{align-items:center;text-align:center;width:100%}
+
+/* SERMON */
+.special-banner.sp-sermon{display:grid !important;grid-template-columns:auto minmax(0,1fr) !important;gap:clamp(8px,1.6vw,22px);align-items:center;padding:clamp(6px,1vw,12px) clamp(10px,1.8vw,26px) !important;background:linear-gradient(120deg,var(--sp-bg),var(--sp-bg2))}
+.special-banner.sp-sermon .ph-wrap{aspect-ratio:1/1 !important;border-radius:50%;border:3px solid var(--sp-accent);box-sizing:border-box}
+.srm-copy{justify-content:space-between;align-items:flex-start;gap:clamp(1px,.3vw,4px)}
+.srm-head{font-size:clamp(7px,1vw,13px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sp-accent);white-space:nowrap;max-width:100%}
+.srm-title{font-size:clamp(14px,3.2vw,46px);font-weight:900;line-height:1.05;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,.3);max-width:100%}
+.srm-sub{font-size:clamp(8px,1.35vw,18px);font-weight:600}
+.srm-min{font-size:clamp(8px,1.3vw,17px);white-space:nowrap;max-width:100%}
+.srm-min b{color:var(--sp-accent);letter-spacing:.1em;margin-right:.5em;font-size:.78em}
+.srm-min strong{font-weight:800}
+.srm-foot{line-height:1.3;padding-bottom:1px;font-size:clamp(6px,.9vw,12px);opacity:.88;letter-spacing:.06em;border-top:1px solid rgba(255,255,255,.35);padding-top:2px;width:100%;white-space:nowrap}
+
+/* GUEST SPEAKER */
+.special-banner.sp-guest{display:grid !important;grid-template-columns:auto minmax(0,1fr) !important;gap:clamp(8px,1.6vw,22px);align-items:center;padding:clamp(6px,1vw,12px) clamp(8px,1.6vw,22px) !important;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 12px,transparent 12px 24px),linear-gradient(110deg,var(--sp-bg),var(--sp-bg2))}
+.special-banner.sp-guest .ph-wrap{border:3px solid var(--sp-accent);border-radius:10px;box-sizing:border-box;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.gst-copy{align-items:flex-start;gap:clamp(2px,.4vw,6px)}
+.gst-ribbon{background:var(--sp-accent);color:var(--sp-bg);font-weight:900;letter-spacing:.14em;font-size:clamp(7px,1.05vw,14px);padding:.25em 1.6em .25em 1.1em;clip-path:polygon(0 0,100% 0,calc(100% - .7em) 100%,0 100%);text-transform:uppercase;white-space:nowrap}
+.gst-name{font-size:clamp(14px,3.4vw,48px);font-weight:900;line-height:1.05;text-transform:uppercase;max-width:100%}
+.gst-title{font-size:clamp(9px,1.6vw,22px);font-weight:700;color:var(--sp-accent)}
+.gst-church{font-size:clamp(6px,.95vw,13px);letter-spacing:.12em;opacity:.85;text-transform:uppercase}
+
+/* SPLIT SCREEN: text left, photo right behind a diagonal edge */
+.special-banner.sp-splitr{display:grid !important;grid-template-columns:minmax(0,1fr) auto !important;align-items:stretch;padding:0 !important;background:linear-gradient(100deg,var(--sp-bg),var(--sp-bg2))}
+.spl-copy{padding:clamp(8px,1.4vw,20px) 3vw clamp(8px,1.4vw,20px) clamp(14px,2.6vw,36px) !important;align-items:flex-start;gap:clamp(2px,.4vw,6px)}
+.spl-kicker{font-size:clamp(7px,1.05vw,14px);font-weight:900;letter-spacing:.16em;color:var(--sp-accent);text-transform:uppercase}
+.spl-name{font-size:clamp(14px,3.6vw,52px);font-weight:900;line-height:1.05;text-transform:uppercase;max-width:100%}
+.spl-title{font-size:clamp(9px,1.6vw,22px);font-weight:700}
+.spl-church{font-size:clamp(6px,.95vw,13px);letter-spacing:.12em;opacity:.85;text-transform:uppercase}
+.spl-side{height:100%;aspect-ratio:4/5;position:relative;background:var(--sp-accent);clip-path:polygon(26% 0,100% 0,100% 100%,0 100%);box-sizing:border-box}
+.special-banner.sp-splitr .ph-wrap,.special-banner.sp-splitr .sp-photo-ph{position:absolute !important;inset:0 0 0 12px;width:auto !important;height:auto !important;aspect-ratio:auto !important}
+.special-banner.sp-splitr .ph-wrap{clip-path:polygon(26% 0,100% 0,100% 100%,0 100%);border-radius:0}
+.special-banner.sp-splitr .sp-photo-ph{clip-path:polygon(26% 0,100% 0,100% 100%,0 100%)}
+.special-banner.sp-splitr .sp-logo{right:150px}
+
+/* LOWER THIRD: transparent name plate, no photo */
+.special-banner.sp-lower{background:transparent !important;box-shadow:none !important;display:flex !important;padding:0 clamp(8px,1.5vw,20px) clamp(6px,1vw,14px) !important}
+.sp-lower .lt-wrap{width:100%;justify-content:flex-end;align-items:flex-start}
+.lt-church{font-size:clamp(6px,.9vw,12px);font-weight:800;letter-spacing:.16em;color:#fff;background:rgba(0,0,0,.55);padding:.2em .8em;text-transform:uppercase;white-space:nowrap}
+.lt-name{background:var(--sp-bg);font-weight:900;font-size:clamp(16px,3.6vw,50px);padding:.12em .7em .12em .5em;border-left:.2em solid var(--sp-accent);text-transform:uppercase;line-height:1.1;box-shadow:0 4px 14px rgba(0,0,0,.35);max-width:100%;box-sizing:border-box}
+.lt-title{background:var(--sp-accent);color:var(--sp-bg);font-weight:800;font-size:clamp(9px,1.7vw,24px);padding:.15em .9em;max-width:100%;box-sizing:border-box}
+
+/* SCRIPTURE: reference on the left, verse on the right */
+.special-banner.sp-scripture{display:grid !important;grid-template-columns:minmax(0,26%) minmax(0,1fr) !important;gap:clamp(10px,2vw,28px);align-items:stretch;padding:clamp(6px,1vw,14px) clamp(10px,2vw,28px) !important;text-align:left;background:linear-gradient(135deg,var(--sp-bg),var(--sp-bg2))}
+.scr-ref{border-right:3px solid var(--sp-accent);padding-right:clamp(8px,1.4vw,20px) !important;align-items:flex-start}
+.scr-k{font-size:clamp(7px,1vw,13px);font-weight:800;letter-spacing:.16em;color:#fff;text-transform:uppercase;opacity:.9}
+.scr-r{font-size:clamp(14px,3vw,42px);font-weight:900;line-height:1.05;color:var(--sp-accent)}
+.scr-t{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(11px,2.1vw,30px);line-height:1.25}
+
+/* GIVING: message on the left, payment box on the right */
+.special-banner.sp-giving{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,34%) !important;gap:clamp(10px,2vw,28px);align-items:center}
+.giv-copy{align-items:flex-start}
+.special-banner .sp-giving-number{max-height:100%;overflow:hidden;white-space:normal !important;text-align:center;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center;box-sizing:border-box;font-size:clamp(14px,3vw,42px);padding:clamp(6px,1.2vw,16px) clamp(10px,1.6vw,22px);line-height:1.1}
+.special-banner .sp-giving .sp-title,.special-banner.sp-giving .sp-title{font-size:clamp(14px,3.2vw,46px)}
+.special-banner.sp-giving .sp-body{font-size:clamp(9px,1.6vw,22px)}
+
+/* PILL and TALL CARD (distinct from the three-bar banner) */
+.banner.lay-card{flex-direction:row !important;max-width:1920px !important;border-radius:16px !important;border-left:10px solid #ff7a00;padding:5px 6px 5px 0;box-sizing:border-box !important}
+.banner.lay-card .rest{gap:4px;padding-left:4px}
+.banner.lay-card .ln{border-radius:9px;box-shadow:0 1px 4px rgba(0,0,0,.22)}
+.banner.lay-card .logo{flex:0 0 auto !important;width:auto !important;height:100%;padding:4px 10px}
+.banner.lay-card .logo img{height:100% !important;width:auto}
+.banner.lay-pill{padding:4px !important}
+.banner.lay-pill .logo img{height:100% !important;width:auto}
+
+/* COUNTDOWN: fills the whole screen on the live link */
+.special-banner.cd-full.cd-live{position:fixed !important;inset:0;z-index:99980;width:100vw !important;max-width:none !important;height:100vh !important;min-height:100vh !important;max-height:none !important;border-radius:0 !important;margin:0 !important;box-shadow:none !important;padding:3vh 4vw !important;top:0 !important}
+.special-banner.cd-full.cd-preview{position:relative !important;width:min(100%,640px) !important;max-width:640px !important;height:auto !important;aspect-ratio:16/9 !important;min-height:0 !important;max-height:none !important;padding:3% 4% !important}
+.cd-full .cd-copy{gap:2vh}
+.cd-full .sp-kicker{font-size:clamp(14px,3.2vw,64px)}
+.cd-full .sp-countdown-clock{font-size:clamp(36px,15vw,300px);line-height:1}
+.cd-full .sp-body{font-size:clamp(12px,2.4vw,48px)}
+.special-banner.cd-full .sp-logo{right:auto;left:50%;transform:translateX(-50%);top:3vh;height:16vh;max-height:none;max-width:30%}
+.special-banner.cd-full.cd-preview .sp-logo{top:3%;height:16%}
+.special-banner.cd-full.has-logo .cd-copy{padding:18vh 0 0 !important}
+.special-banner.cd-full.cd-preview.has-logo .cd-copy{padding:18% 0 0 !important}
 </style>
 </head>
 <body>
@@ -368,7 +453,8 @@ function ensureFont(name){
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 
 var FX={drop:["translateY(-100%)","translateY(100%)"],rotate:["rotate(-14deg) scale(.4)","rotate(14deg) scale(1.5)"],skew:["skewX(45deg) translateX(100%)","skewX(-45deg) translateX(-100%)"],wave:["none","none"],up:["translateY(100%)","translateY(-100%)"],fade:["none","none"],zoom:["scale(.6)","scale(1.4)"],flip:["rotateX(90deg)","rotateX(-90deg)"],blur:["none","none","inset(0)","inset(0)","blur(10px)","blur(10px)"],wipe:["none","none","inset(0 100% 0 0)","inset(0 0 0 100%)"],letters:["none","none"],side:["translateX(100%)","translateX(-100%)"]};
-var banner,gen=0,phTimer=null;
+var banner,gen=0,phTimer=null,FITS=[];
+window.addEventListener("resize",function(){FITS.forEach(function(f){f();});});
 
 function msgs(txt,date){return String(txt||"").split("\n").map(function(x){return x.trim();}).filter(Boolean).map(function(x){return x.replace(/\{DATE\}/g,date);});}
 function mkLine(cls,list,h,fs,fg,bg){
@@ -390,7 +476,7 @@ function mkTicker(date,g1,H,FS){
 }
 function renderBanner(){
   if(banner)banner.remove();
-  clearInterval(timer);clearInterval(clk);clearInterval(phTimer);if(window.__ndcSpecialTimer){clearInterval(window.__ndcSpecialTimer);window.__ndcSpecialTimer=null;}gen++;var myGen=gen;
+  FITS.length=0;clearInterval(timer);clearInterval(clk);clearInterval(phTimer);if(window.__ndcSpecialTimer){clearInterval(window.__ndcSpecialTimer);window.__ndcSpecialTimer=null;}gen++;var myGen=gen;
   renderEmergency();
   if(renderSpecialBanner(myGen))return;
   banner=el("div","banner lay-"+(C.layout||"bars")+(C.anim.banner&&C.anim.banner!=="none"?" fx-"+C.anim.banner:"")+(C.anim.fx==="wave"?" wavefx":""));banner.style.setProperty("--bs",(C.anim.bsecs||3)+"s");banner.style.setProperty("--bars",(C.anim.barsecs||3)+"s");
@@ -440,7 +526,7 @@ function renderBanner(){
   if(LIVE){document.body.style.cssText="padding:0;background:transparent";if(C.layout==="tv"||C.layout==="person")banner.style.background="transparent";if(C.layout!=="card")banner.style.maxWidth="none";if(!C.layout||C.layout==="bars"||C.layout==="ticker")banner.style.borderRadius="0";banner.style.boxShadow="none";banner.style.margin="0";}
   if(C.displayHidden)banner.style.visibility="hidden";
   banner.classList.add("banner-transition");
-  app.insertBefore(banner,app.firstChild);renderEmergency();
+  app.insertBefore(banner,app.firstChild);livePos();renderEmergency();
   if(saveDock&&saveDock.parentNode===app){app.insertBefore(saveDock,banner.nextSibling);saveDock.style.setProperty("--save-dock-top",(Math.ceil(banner.getBoundingClientRect().height)+8)+"px");}
   if(C.layout==="ticker"){var tk=L[0].track,tb=L[0].box;var go=function(){var cw=tb.clientWidth,tw=tk.offsetWidth;tk.style.setProperty("--from",cw+"px");tk.style.setProperty("--to",(-tw)+"px");tk.style.animationDuration=((cw+tw)/Math.max(20,C.anim.tickerSpeed||90))+"s";};go();setTimeout(go,300);}
   L.forEach(function(x){if(x.slides[0])x.slides[0].classList.add("on");fit(x);});
@@ -489,36 +575,126 @@ function renderBanner(){
   window.onresize=function(){L.forEach(fit);};
 }
 
+function livePos(){
+  if(LIVE&&C.position==="bottom"){document.body.style.minHeight="100vh";document.body.style.display="flex";document.body.style.flexDirection="column";app.style.marginTop="auto";}
+  else{app.style.marginTop="";}
+}
+/* When the countdown reaches zero (live view only): remove the full-screen countdown and show the chosen banner over the camera. */
+function afterCountdown(){
+  var D=C.details||{},k=D.afterTemplate||"none";
+  if(window.__ndcSpecialTimer){clearInterval(window.__ndcSpecialTimer);window.__ndcSpecialTimer=null;}
+  if(k==="none"){if(banner)banner.style.display="none";return;}
+  C.template=k;
+  if(PRESETS[k]&&PRESETS[k].layout)C.layout=PRESETS[k].layout;
+  if(k==="base"){C.layout="bars";C.l1.slides=D.afterL1||"WELCOME TO NEW DISCIPLESHIP CHAPEL GITIRI";C.l2.slides=D.afterL2||"{DATE}";C.l3.slides=D.afterL3||"FOLLOW US: @NDCGitiri";}
+  renderBanner();
+}
 /* Template-specific graphics renderer: each selected template owns its structure and data. */
+function fitGroup(box,els){
+  function over(){
+    var r=box.getBoundingClientRect();
+    for(var i=0;i<els.length;i++){var e=els[i],q=e.getBoundingClientRect();
+      if(q.top<r.top-1||q.bottom>r.bottom+1||q.right>r.right+1||q.left<r.left-1||e.scrollWidth>e.clientWidth+1)return true;}
+    return box.scrollHeight>box.clientHeight+1||box.scrollWidth>box.clientWidth+1;
+  }
+  function run(){
+    els.forEach(function(e){e.style.fontSize="";});
+    var base=els.map(function(e){return parseFloat(getComputedStyle(e).fontSize)||12;});
+    var k=1,n=0;
+    while(over()&&k>0.22&&n++<70){k-=0.03;els.forEach(function(e,i){e.style.fontSize=(base[i]*k)+"px";});}
+  }
+  FITS.push(run);run();return run;
+}
+function nextSundayShort(){return nextSunday().replace("SUNDAY SERVICE ","");}
 function renderSpecialBanner(myGen){
-  var kind=C.template||"base",supported=["speaker","person","guest","lowerthird","scripture","fullscreen","split","ticker","countdown","giving"];
+  var kind=C.template||"base",supported=["speaker","guest","lowerthird","scripture","fullscreen","split","ticker","countdown","giving","sermon"];
   if(supported.indexOf(kind)<0)return false;
   var D=C.details||(C.details={}),photo=(C.photo&&((C.photo.list&&C.photo.list[0])||C.photo.src))||"";
   var bg=D.bg||"#102b55",bg2=D.bg2||"#164e86",accent=D.accent||"#f4b323",fg=D.fg||"#ffffff";
-  var b=el("div","banner special-banner");b.style.setProperty("--sp-bg",bg);b.style.setProperty("--sp-bg2",bg2);b.style.setProperty("--sp-accent",accent);b.style.color=fg;
+  var hasLogo=!!(C.logo&&C.logo.show&&C.logo.src);
+  var b=el("div","banner special-banner"+(hasLogo?" has-logo":""));b.style.setProperty("--sp-bg",bg);b.style.setProperty("--sp-bg2",bg2);b.style.setProperty("--sp-accent",accent);b.style.color=fg;
+  var pend=[];
   function node(tag,cls,txt){return el(tag,cls,txt||"");}
-  function logo(){if(C.logo&&C.logo.show&&C.logo.src){var im=el("img","sp-logo");im.src=C.logo.src;im.alt="Church logo";b.appendChild(im);}}
-  if(kind==="speaker"||kind==="person"||kind==="guest"||kind==="lowerthird"||kind==="split"){
-    b.classList.add("sp-speaker");if(kind==="split")b.classList.add("sp-split");
-    if(photo){var pw=el("div","ph-wrap sp-photo-wrap");var pbg2=el("img","phbg");pbg2.alt="";pbg2.src=photo;var im=el("img","phfg");im.src=photo;im.alt=D.speakerName?"Photograph of "+D.speakerName:"Speaker photograph";pw.appendChild(pbg2);pw.appendChild(im);b.appendChild(pw);}else{var ph=node("div","sp-speaker-photo","ADD SPEAKER PHOTO");ph.style.cssText="display:grid;place-items:center;background:rgba(255,255,255,.15);font-weight:900;letter-spacing:.08em";b.appendChild(ph);}
-    var copy=node("div","sp-speaker-copy");copy.appendChild(node("div","sp-kicker",D.speakerChurch||"NEW DISCIPLESHIP CHAPEL GITIRI"));copy.appendChild(node("div","sp-title",D.speakerName||"SPEAKER NAME"));copy.appendChild(node("div","sp-body",D.speakerTitle||"Speaker title / ministry"));if(D.speakerMessage)copy.appendChild(node("div","sp-church",D.speakerMessage));b.appendChild(copy);
+  function wrap(cls){return el("div","sp-fit "+(cls||""));}
+  function logo(){if(hasLogo){var im=el("img","sp-logo");im.src=C.logo.src;im.alt="Church logo";b.appendChild(im);}}
+  function photoBox(extra){
+    if(photo){var pw=el("div","ph-wrap "+(extra||""));var g=el("img","phbg");g.alt="";g.src=photo;var f=el("img","phfg");f.src=photo;f.alt=D.speakerName?"Photograph of "+D.speakerName:"Speaker photograph";pw.appendChild(g);pw.appendChild(f);return pw;}
+    return node("div","sp-photo-ph "+(extra||""),"ADD SPEAKER PHOTO");
+  }
+  function add(c,cls,txt){var n=node("div",cls,txt);c.appendChild(n);return n;}
+  if(kind==="speaker"){
+    b.classList.add("sp-speaker");b.appendChild(photoBox());
+    var c1=wrap("sp-speaker-copy");var a1=add(c1,"sp-kicker",D.speakerChurch||"NEW DISCIPLESHIP CHAPEL GITIRI"),a2=add(c1,"sp-title",D.speakerName||"SPEAKER NAME"),a3=add(c1,"sp-body",D.speakerTitle||"Speaker title / ministry"),els1=[a1,a2,a3];
+    if(D.speakerMessage)els1.push(add(c1,"sp-church",D.speakerMessage));
+    b.appendChild(c1);pend.push([c1,els1]);
+  }else if(kind==="guest"){
+    b.classList.add("sp-guest");b.appendChild(photoBox("guest-photo"));
+    var c2=wrap("gst-copy");
+    var g1=add(c2,"gst-ribbon",D.guestLabel||"SPECIAL GUEST"),g2=add(c2,"gst-name",D.speakerName||"GUEST NAME"),g3=add(c2,"gst-title",D.speakerTitle||"Guest title / ministry"),g4=add(c2,"gst-church",D.speakerChurch||"NEW DISCIPLESHIP CHAPEL GITIRI");
+    b.appendChild(c2);pend.push([c2,[g1,g2,g3,g4]]);
+  }else if(kind==="split"){
+    b.classList.add("sp-splitr");
+    var c3=wrap("spl-copy");
+    var s1=add(c3,"spl-kicker",D.speakerMessage||"TODAY'S MESSAGE"),s2=add(c3,"spl-name",D.speakerName||"SPEAKER NAME"),s3=add(c3,"spl-title",D.speakerTitle||"Speaker title / ministry"),s4=add(c3,"spl-church",D.speakerChurch||"NEW DISCIPLESHIP CHAPEL GITIRI");
+    b.appendChild(c3);pend.push([c3,[s1,s2,s3,s4]]);
+    var side=el("div","spl-side");side.appendChild(photoBox("spl-photo"));b.appendChild(side);
+  }else if(kind==="lowerthird"){
+    b.classList.add("sp-lower");
+    var c4=wrap("lt-wrap");
+    var l1=add(c4,"lt-church",D.speakerChurch||"NEW DISCIPLESHIP CHAPEL GITIRI"),l2=add(c4,"lt-name",D.speakerName||"SPEAKER NAME"),l3=add(c4,"lt-title",D.speakerTitle||"Speaker title / ministry");
+    b.appendChild(c4);pend.push([c4,[l1,l2,l3]]);
+  }else if(kind==="sermon"){
+    b.classList.add("sp-sermon");b.appendChild(photoBox("sermon-photo"));
+    var c5=wrap("srm-copy");
+    var m1=add(c5,"srm-head",(D.sermonChurch||"NEW DISCIPLESHIP CHAPEL GITIRI")+"  |  "+(D.sermonLabel||"SUNDAY SERVICE")),
+        m2=add(c5,"srm-title",D.sermonTitle||"SERMON THEME TITLE"),
+        m3=add(c5,"srm-sub","A Study from the Book of "+(D.sermonBook||"ROMANS")+(D.sermonRef?" ("+D.sermonRef+")":"")),
+        m4=node("div","srm-min");var lb=node("b","",D.sermonMinLabel||"MINISTERING:"),nm=node("strong","",D.sermonSpeaker||"Pastor John Kamau");m4.appendChild(lb);m4.appendChild(nm);c5.appendChild(m4);
+    var m5=add(c5,"srm-foot",[(D.sermonDate||nextSundayShort()),D.sermonTime||"9:00 AM & 11:00 AM",D.sermonVenue||"NEW DISCIPLESHIP CHAPEL GITIRI"].filter(Boolean).join("  •  "));
+    b.appendChild(c5);pend.push([c5,[m1,m2,m3,m4,m5]]);
   }else if(kind==="scripture"){
-    b.classList.add("sp-scripture");b.appendChild(node("div","sp-kicker",D.scriptureBook||"TODAY'S SCRIPTURE"));b.appendChild(node("div","sp-title",D.scriptureText||"Enter the Bible verse text"));b.appendChild(node("div","sp-body",D.scriptureReference||"Book 1:1"));
+    b.classList.add("sp-scripture");
+    var r1=wrap("scr-ref");var k1=add(r1,"scr-k",D.scriptureBook||"TODAY'S SCRIPTURE"),k2=add(r1,"scr-r",D.scriptureReference||"Book 1:1");
+    var r2=wrap("scr-text");var k3=add(r2,"scr-t",D.scriptureText||"Enter the Bible verse text");
+    b.appendChild(r1);b.appendChild(r2);pend.push([r1,[k1,k2]]);pend.push([r2,[k3]]);
   }else if(kind==="fullscreen"){
-    b.classList.add("sp-fullscreen");b.appendChild(node("div","sp-kicker",D.announcementKicker||"NEW DISCIPLESHIP CHAPEL GITIRI"));b.appendChild(node("div","sp-title",D.announcementTitle||"YOUR ANNOUNCEMENT TITLE"));b.appendChild(node("div","sp-body",D.announcementBody||"Add supporting announcement details here"));if(D.announcementFooter)b.appendChild(node("div","sp-church",D.announcementFooter));
+    b.classList.add("sp-fullscreen");
+    var c6=wrap("fs-copy");var f1=add(c6,"sp-kicker",D.announcementKicker||"NEW DISCIPLESHIP CHAPEL GITIRI"),f2=add(c6,"sp-title",D.announcementTitle||"YOUR ANNOUNCEMENT TITLE"),f3=add(c6,"sp-body",D.announcementBody||"Add supporting announcement details here"),els6=[f1,f2,f3];
+    if(D.announcementFooter)els6.push(add(c6,"sp-church",D.announcementFooter));
+    b.appendChild(c6);pend.push([c6,els6]);
   }else if(kind==="ticker"){
     b.classList.add("sp-ticker");b.appendChild(node("div","sp-ticker-label",D.tickerLabel||"ANNOUNCEMENT"));b.appendChild(node("div","sp-ticker-track",D.tickerText||C.l1.slides||"Welcome to New Discipleship Chapel Gitiri"));
   }else if(kind==="countdown"){
-    b.classList.add("sp-countdown");b.appendChild(node("div","sp-kicker",D.countdownHeading||"SERVICE STARTS IN"));var clock=node("div","sp-countdown-clock","SET SERVICE TIME");b.appendChild(clock);b.appendChild(node("div","sp-body",D.countdownFooter||"NEW DISCIPLESHIP CHAPEL GITIRI"));
-    var update=function(){var target=D.countdownTarget?new Date(D.countdownTarget).getTime():NaN;if(!Number.isFinite(target)){clock.textContent="SET SERVICE TIME";return;}var left=Math.max(0,target-Date.now()),days=Math.floor(left/86400000),hrs=Math.floor(left%86400000/3600000),mins=Math.floor(left%3600000/60000),secs=Math.floor(left%60000/1000);clock.textContent=(days?days+"d ":"")+[hrs,mins,secs].map(function(n){return String(n).padStart(2,"0");}).join(":");if(left===0)clock.textContent="SERVICE IS STARTING";};update();window.__ndcSpecialTimer=setInterval(update,1000);
+    b.classList.add("sp-countdown","cd-full",LIVE?"cd-live":"cd-preview");
+    var c7=wrap("cd-copy");var d1=add(c7,"sp-kicker",D.countdownHeading||"SERVICE STARTS IN"),clock=add(c7,"sp-countdown-clock","SET SERVICE TIME"),d3=add(c7,"sp-body",D.countdownFooter||"NEW DISCIPLESHIP CHAPEL GITIRI");
+    b.appendChild(c7);pend.push([c7,[d1,clock,d3]]);
+    var ended=false;
+    var update=function(){
+      var target=D.countdownTarget?new Date(D.countdownTarget).getTime():NaN;
+      if(!Number.isFinite(target)){clock.textContent="SET SERVICE TIME";return;}
+      var left=Math.max(0,target-Date.now()),days=Math.floor(left/86400000),hrs=Math.floor(left%86400000/3600000),mins=Math.floor(left%3600000/60000),secs=Math.floor(left%60000/1000);
+      if(left===0){
+        clock.textContent="SERVICE IS STARTING";
+        if(LIVE&&!ended){ended=true;var late=Date.now()-target;setTimeout(function(){if(myGen===gen)afterCountdown();},late>10000?0:4000);}
+        return;
+      }
+      clock.textContent=(days?days+"d ":"")+[hrs,mins,secs].map(function(n){return String(n).padStart(2,"0");}).join(":");
+    };
+    update();window.__ndcSpecialTimer=setInterval(update,1000);
   }else if(kind==="giving"){
-    b.classList.add("sp-giving");var copy=node("div","");copy.appendChild(node("div","sp-kicker",D.givingKicker||"GIVE • SUPPORT THE MINISTRY"));copy.appendChild(node("div","sp-title",D.givingTitle||"GIVE WITH A CHEERFUL HEART"));copy.appendChild(node("div","sp-body",D.givingMessage||"Your generosity supports the work of the ministry"));b.appendChild(copy);var pay=node("div","sp-giving-number",[D.givingMethod,D.givingNumber].filter(Boolean).join(" • ")||"ADD PAYMENT DETAILS");b.appendChild(pay);
+    b.classList.add("sp-giving");
+    var c8=wrap("giv-copy");var v1=add(c8,"sp-kicker",D.givingKicker||"GIVE • SUPPORT THE MINISTRY"),v2=add(c8,"sp-title",D.givingTitle||"GIVE WITH A CHEERFUL HEART"),v3=add(c8,"sp-body",D.givingMessage||"Your generosity supports the work of the ministry");
+    b.appendChild(c8);pend.push([c8,[v1,v2,v3]]);
+    var pay=node("div","sp-giving-number",[D.givingMethod,D.givingNumber].filter(Boolean).join(" • ")||"ADD PAYMENT DETAILS");b.appendChild(pay);pend.push([pay,[pay]]);
   }
   logo();
   if(LIVE){document.body.style.cssText="padding:0;background:transparent";b.style.maxWidth="none";b.style.borderRadius="0";b.style.boxShadow="none";b.style.margin="0";}
   if(C.displayHidden)b.style.visibility="hidden";
-  app.insertBefore(b,app.firstChild);banner=b;
+  app.insertBefore(b,app.firstChild);banner=b;livePos();
   if(saveDock&&saveDock.parentNode===app){app.insertBefore(saveDock,banner.nextSibling);saveDock.style.setProperty("--save-dock-top",(Math.ceil(banner.getBoundingClientRect().height)+8)+"px");}
+  pend.forEach(function(g){fitGroup(g[0],g[1]);});
+  var runAll=function(){FITS.forEach(function(f){f();});};
+  setTimeout(runAll,250);setTimeout(runAll,1200);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(runAll);
   return true;
 }
 
@@ -548,6 +724,9 @@ function groupPanelNodes(start,end,cls){var box=el("div",cls);var nodes=Array.pr
 /* ===== speaker photo gallery (photos saved in folders on this phone, no token) ===== */
 var GW=360,GH=450,gal=null;
 var PRESETS={
+ pill:{layout:"pill",l1:{bg1:"#0f766e",bg2:"#14b8a6",fg:"#ffffff",size:2.1,slides:"WELCOME HOME"},l2:{bg:"#ffffff",fg:"#0f766e",size:1.9,slides:"{DATE}"},l3:{bg:"#115e59",fg:"#ffffff",size:1.5,slides:"NEW DISCIPLESHIP CHAPEL GITIRI"}},
+ card:{layout:"card",l1:{bg1:"#ff7a00",bg2:"#ff9a1f",fg:"#ffffff",size:2.1,slides:"WELCOME TO OUR SERVICE"},l2:{bg:"#12306b",fg:"#ffd84a",size:2,slides:"SUNDAY SERVICE"},l3:{bg:"#eef2f7",fg:"#12306b",size:1.6,slides:"NEW DISCIPLESHIP CHAPEL GITIRI"}},
+ sermon:{layout:"bars",l1:{bg1:"#102b55",bg2:"#164e86",fg:"#ffffff",size:2.2,slides:"SERMON"},l2:{bg:"#f4b323",fg:"#102b55",size:1.7,slides:"SERMON THEME"},l3:{bg:"#102b55",fg:"#ffffff",size:1.25,slides:"NEW DISCIPLESHIP CHAPEL GITIRI"}},
  base:{layout:"bars",l1:{bg1:"#ff7a00",bg2:"#ff9a1f",fg:"#ffffff",size:1.9,slides:"WELCOME TO OUR SERVICE"},l2:{bg:"#12306b",fg:"#ffd84a",size:2.4,slides:"SUNDAY SERVICE"},l3:{bg:"#ffffff",fg:"#111111",size:1.8,slides:"NEW DISCIPLESHIP CHAPEL GITIRI"}},
  tv:{layout:"tv",l1:{bg1:"#ff7a14",bg2:"#f04a1a",fg:"#ffffff",size:2.6},l2:{bg:"#f8efe9",fg:"#1b2a4e",size:2.2},l3:{bg:"#e9eef2",fg:"#1b2a4e",size:1.7},tag:"Be the light in someone's darkness",clock:true},
  person:{layout:"person",l1:{bg1:"#5b2a9d",bg2:"#7a3fc4",fg:"#ffffff",size:3.0,slides:"PASTOR SAMUEL"},l2:{bg:"#fff3d6",fg:"#3a1a6b",size:2.1,slides:"GUEST SPEAKER"},l3:{bg:"#ece6f7",fg:"#3a1a6b",size:1.7,slides:"NEW DISCIPLESHIP CHAPEL"},tag:"Today's speaker",clock:false},
@@ -557,11 +736,11 @@ var PRESETS={
  ticker:{layout:"ticker",l1:{bg1:"#b51f2b",bg2:"#e34a38",fg:"#ffffff",size:2.3,slides:"ANNOUNCEMENTS  •  SUNDAY SERVICE  •  WELCOME EVERYONE"}},
  countdown:{layout:"card",l1:{bg1:"#111827",bg2:"#374151",fg:"#ffffff",size:3.1,slides:"SERVICE STARTS IN"},l2:{bg:"#fbbf24",fg:"#111827",size:3.3,slides:"05:00"},l3:{bg:"#111827",fg:"#ffffff",size:1.6,slides:"PLEASE TAKE YOUR SEAT"}},
  scripture:{layout:"card",l1:{bg1:"#173c35",bg2:"#276653",fg:"#ffffff",size:2.4,slides:"TODAY'S SCRIPTURE"},l2:{bg:"#f5f0df",fg:"#173c35",size:2.1,slides:"THE LORD IS MY SHEPHERD"},l3:{bg:"#173c35",fg:"#ffffff",size:1.5,slides:"PSALM 23:1"}},
- events:{layout:"bars",l1:{bg1:"#4b2e83",bg2:"#7952b3",fg:"#ffffff",size:2.1,slides:"UPCOMING CHURCH EVENTS"},l2:{bg:"#fff1cc",fg:"#38215f",size:2,slides:"SUNDAY SERVICE • 10:00 AM"},l3:{bg:"#38215f",fg:"#ffffff",size:1.5,slides:"PRAYER MEETING • WEDNESDAY"}},
+ events:{layout:"card",l1:{bg1:"#4b2e83",bg2:"#7952b3",fg:"#ffffff",size:2.1,slides:"UPCOMING CHURCH EVENTS"},l2:{bg:"#fff1cc",fg:"#38215f",size:2,slides:"SUNDAY SERVICE • 10:00 AM"},l3:{bg:"#38215f",fg:"#ffffff",size:1.5,slides:"PRAYER MEETING • WEDNESDAY"}},
  guest:{layout:"person",l1:{bg1:"#44215f",bg2:"#704080",fg:"#ffffff",size:2.8,slides:"GUEST SPEAKER NAME"},l2:{bg:"#fff2d8",fg:"#44215f",size:2,slides:"PASTOR / MINISTER"},l3:{bg:"#e8dff0",fg:"#44215f",size:1.6,slides:"WELCOME TO OUR CHURCH"},tag:"SPECIAL GUEST"},
  giving:{layout:"pill",l1:{bg1:"#087f5b",bg2:"#20a779",fg:"#ffffff",size:2.1,slides:"SUPPORT THE MINISTRY"},l2:{bg:"#fff4d6",fg:"#07563e",size:1.9,slides:"MPESA / PAYBILL DETAILS"},l3:{bg:"#07563e",fg:"#ffffff",size:1.5,slides:"GOD LOVES A CHEERFUL GIVER"}},
  live:{layout:"pill",l1:{bg1:"#b91c1c",bg2:"#ef4444",fg:"#ffffff",size:2,slides:"● LIVE NOW"},l2:{bg:"#111827",fg:"#ffffff",size:1.7,slides:"NEW DISCIPLESHIP CHAPEL GITIRI"},l3:{bg:"#f3f4f6",fg:"#111827",size:1.3,slides:"JOIN US IN WORSHIP"}},
- celebration:{layout:"bars",l1:{bg1:"#9d174d",bg2:"#db2777",fg:"#ffffff",size:2.5,slides:"CELEBRATING TOGETHER!"},l2:{bg:"#fef3c7",fg:"#831843",size:2.2,slides:"HAPPY BIRTHDAY / ANNIVERSARY"},l3:{bg:"#831843",fg:"#ffffff",size:1.6,slides:"MAY GOD BLESS YOU ABUNDANTLY"}},
+ celebration:{layout:"tv",tag:"Celebrating together",clock:false,l1:{bg1:"#9d174d",bg2:"#db2777",fg:"#ffffff",size:2.5,slides:"CELEBRATING TOGETHER!"},l2:{bg:"#fef3c7",fg:"#831843",size:2.2,slides:"HAPPY BIRTHDAY / ANNIVERSARY"},l3:{bg:"#831843",fg:"#ffffff",size:1.6,slides:"MAY GOD BLESS YOU ABUNDANTLY"}},
  social:{layout:"pill",l1:{bg1:"#4c1d95",bg2:"#7c3aed",fg:"#ffffff",size:2.1,slides:"FOLLOW US ONLINE"},l2:{bg:"#ffffff",fg:"#4c1d95",size:1.8,slides:"FACEBOOK • YOUTUBE • INSTAGRAM"},l3:{bg:"#4c1d95",fg:"#ffffff",size:1.5,slides:"@NDCGITIRI"}}
 };
 function g_preset(v){var p=PRESETS[v]||PRESETS.base;["l1","l2","l3"].forEach(function(k){if(p[k])Object.assign(C[k],p[k]);});C.template=v;if(p.layout)C.layout=p.layout;if(p.tag!==undefined)C.tag=p.tag;if(p.clock!==undefined)C.clock=p.clock;C.details=C.details||{};if(v==="scripture"){C.details.scriptureBook=C.details.scriptureBook||"PSALM";C.details.scriptureReference=C.details.scriptureReference||"PSALM 23:1";C.details.scriptureText=C.details.scriptureText||"The Lord is my shepherd; I shall not want.";}if(v==="countdown"){C.details.countdownHeading=C.details.countdownHeading||"SERVICE STARTS IN";C.details.countdownFooter=C.details.countdownFooter||"NEW DISCIPLESHIP CHAPEL GITIRI";}if(v==="giving"){C.details.givingMethod=C.details.givingMethod||"M-PESA";C.details.givingNumber=C.details.givingNumber||"0723950812";}}
@@ -712,7 +891,7 @@ function buildPanel(){
   pb.onclick=function(){pi.select();try{navigator.clipboard.writeText(pi.value);pb.textContent="Copied";setTimeout(function(){pb.textContent="Copy link";},2000);}catch(e){}};
   pl.appendChild(pi);panel.appendChild(pl);panel.appendChild(pb);
   panel.appendChild(el("h4",null,"Banner style"));
-  field(panel,"Choose a banner type (loads a ready-made design)","select",function(){return C.template||C.layout||"base";},function(v){g_preset(v);setTimeout(rebuildPanel,0);},[["base","Classic three-bar banner"],["lowerthird","Lower-third name and title"],["fullscreen","Full-screen announcement"],["split","Split-screen speaker / photo"],["ticker","News ticker / scrolling announcements"],["countdown","Countdown / service starting soon"],["scripture","Scripture verse"],["events","Church events schedule"],["guest","Guest speaker introduction"],["giving","Giving / offering information"],["live","LIVE NOW indicator"],["celebration","Birthday / celebration"],["social","Social media follow banner"],["tv","Professional TV broadcast"],["person","Speaker photo banner"],["pill","Rounded pill"],["card","Tall information card"]]);
+  field(panel,"Choose a banner type (loads a ready-made design)","select",function(){return C.template||C.layout||"base";},function(v){g_preset(v);setTimeout(rebuildPanel,0);},[["base","Classic three-bar banner"],["sermon","Sermon banner (title, scripture, preacher)"],["lowerthird","Lower-third name and title"],["fullscreen","Full-screen announcement"],["split","Split-screen speaker / photo"],["ticker","News ticker / scrolling announcements"],["countdown","Countdown / service starting soon"],["scripture","Scripture verse"],["events","Church events schedule"],["guest","Guest speaker introduction"],["giving","Giving / offering information"],["live","LIVE NOW indicator"],["celebration","Birthday / celebration"],["social","Social media follow banner"],["tv","Professional TV broadcast"],["person","Speaker photo banner"],["pill","Rounded pill"],["card","Tall information card"]]);
   C.details=C.details||{};var D=C.details;
   function specialGroup(title,cls){var box=el("div","sp-edit-group "+cls);box.appendChild(el("h4",null,title));panel.appendChild(box);return box;}
   var speakerFields=specialGroup("Speaker banner details","sp-speaker-fields");
@@ -720,6 +899,17 @@ function buildPanel(){
   field(speakerFields,"Position / title","text",function(){return D.speakerTitle||"";},function(v){D.speakerTitle=v;});
   field(speakerFields,"Church name","text",function(){return D.speakerChurch||"NEW DISCIPLESHIP CHAPEL GITIRI";},function(v){D.speakerChurch=v;});
   field(speakerFields,"Additional message (optional)","text",function(){return D.speakerMessage||"";},function(v){D.speakerMessage=v;});
+  field(speakerFields,"Ribbon label (guest banner)","text",function(){return D.guestLabel||"SPECIAL GUEST";},function(v){D.guestLabel=v;});
+  var sermonFields=specialGroup("Sermon banner details","sp-sermon-fields");
+  field(sermonFields,"Church name (top header)","text",function(){return D.sermonChurch||"NEW DISCIPLESHIP CHAPEL GITIRI";},function(v){D.sermonChurch=v;});
+  field(sermonFields,"Service label (after the church name)","text",function(){return D.sermonLabel||"SUNDAY SERVICE";},function(v){D.sermonLabel=v;});
+  field(sermonFields,"Sermon theme / title","text",function(){return D.sermonTitle||"";},function(v){D.sermonTitle=v;});
+  field(sermonFields,"Book of the Bible (e.g. ROMANS)","text",function(){return D.sermonBook||"";},function(v){D.sermonBook=v;});
+  field(sermonFields,"Chapter and verse (e.g. Chapter 8:1-11)","text",function(){return D.sermonRef||"";},function(v){D.sermonRef=v;});
+  field(sermonFields,"Preacher title and name","text",function(){return D.sermonSpeaker||"";},function(v){D.sermonSpeaker=v;});
+  field(sermonFields,"Date (leave empty = coming Sunday)","text",function(){return D.sermonDate||"";},function(v){D.sermonDate=v;});
+  field(sermonFields,"Service time(s)","text",function(){return D.sermonTime||"9:00 AM & 11:00 AM";},function(v){D.sermonTime=v;});
+  field(sermonFields,"Location / venue","text",function(){return D.sermonVenue||"";},function(v){D.sermonVenue=v;});
   var scriptureFields=specialGroup("Scripture banner details","sp-scripture-fields");
   field(scriptureFields,"Bible book","text",function(){return D.scriptureBook||"";},function(v){D.scriptureBook=v;});
   field(scriptureFields,"Chapter and verse reference","text",function(){return D.scriptureReference||"";},function(v){D.scriptureReference=v;});
@@ -736,6 +926,11 @@ function buildPanel(){
   field(countFields,"Countdown heading","text",function(){return D.countdownHeading||"SERVICE STARTS IN";},function(v){D.countdownHeading=v;});
   field(countFields,"Service start date and time","datetime-local",function(){return D.countdownTarget||"";},function(v){D.countdownTarget=v;});
   field(countFields,"Footer message","text",function(){return D.countdownFooter||"NEW DISCIPLESHIP CHAPEL GITIRI";},function(v){D.countdownFooter=v;});
+  field(countFields,"After the countdown ends, show this banner over the camera","select",function(){return D.afterTemplate||"none";},function(v){D.afterTemplate=v;},[["none","Nothing (camera only)"],["sermon","Sermon banner"],["lowerthird","Lower third (speaker name)"],["guest","Guest speaker"],["split","Split-screen speaker"],["scripture","Scripture verse"],["giving","Giving / offering"],["fullscreen","Full-screen announcement"],["ticker","Scrolling ticker"],["base","Classic three-bar (lines below)"]]);
+  field(countFields,"Three-bar line 1 (only for Classic three-bar)","text",function(){return D.afterL1||"WELCOME TO NEW DISCIPLESHIP CHAPEL GITIRI";},function(v){D.afterL1=v;});
+  field(countFields,"Three-bar line 2 ({DATE} = coming Sunday)","text",function(){return D.afterL2||"{DATE}";},function(v){D.afterL2=v;});
+  field(countFields,"Three-bar line 3","text",function(){return D.afterL3||"FOLLOW US: @NDCGitiri";},function(v){D.afterL3=v;});
+  countFields.appendChild(el("div","hint","On the live link the countdown fills the whole screen. When it reaches zero it shows SERVICE IS STARTING for a few seconds, then switches to the banner chosen above. The banners you choose here use the details you filled in for them."));
   var givingFields=specialGroup("Giving banner details","sp-giving-fields");
   field(givingFields,"Heading","text",function(){return D.givingKicker||"GIVE • SUPPORT THE MINISTRY";},function(v){D.givingKicker=v;});
   field(givingFields,"Giving message","text",function(){return D.givingTitle||"GIVE WITH A CHEERFUL HEART";},function(v){D.givingTitle=v;});
@@ -864,6 +1059,7 @@ function buildPanel(){
   }
   /* ---------- additional broadcast tools ---------- */
   panel.appendChild(el("h4",null,"More broadcast tools"));
+  field(panel,"Banner position on the live stream","select",function(){return C.position||"top";},function(v){C.position=v;},[["top","Top of the screen"],["bottom","Bottom of the screen"]]);
   var autoLab=el("label","chk","Automatically rotate selected banner designs"),autoCb=el("input");
   autoCb.type="checkbox";autoCb.checked=!!C.autoRotate;autoLab.insertBefore(autoCb,autoLab.firstChild);panel.appendChild(autoLab);
   var rotateSetup=el("div","banner-fields");rotateSetup.style.display=C.autoRotate?"block":"none";panel.appendChild(rotateSetup);
@@ -878,7 +1074,7 @@ function buildPanel(){
   rotateSetup.appendChild(el("h4",null,"Choose only the banner types you want to rotate"));
   var rotatePick=el("div","banner-fields");
   var rotateKeys=Array.isArray(C.rotateBanners)?C.rotateBanners:[(C.template&&PRESETS[C.template])?C.template:"base"];
-  var rotateNames={base:"Classic three-bar",tv:"Professional TV",person:"Speaker photo",lowerthird:"Lower third",fullscreen:"Full-screen announcement",split:"Split-screen speaker",ticker:"Scrolling ticker",countdown:"Countdown",scripture:"Scripture verse",events:"Church events",guest:"Guest speaker",giving:"Giving / offering",live:"LIVE NOW",celebration:"Birthday / celebration",social:"Social media"};
+  var rotateNames={sermon:"Sermon banner",pill:"Rounded pill",card:"Tall information card",base:"Classic three-bar",tv:"Professional TV",person:"Speaker photo",lowerthird:"Lower third",fullscreen:"Full-screen announcement",split:"Split-screen speaker",ticker:"Scrolling ticker",countdown:"Countdown",scripture:"Scripture verse",events:"Church events",guest:"Guest speaker",giving:"Giving / offering",live:"LIVE NOW",celebration:"Birthday / celebration",social:"Social media"};
   Object.keys(PRESETS).forEach(function(k){
     var lab=el("label","chk",rotateNames[k]||k),cb=el("input");cb.type="checkbox";cb.checked=rotateKeys.indexOf(k)>=0;
     cb.onchange=function(){
@@ -967,7 +1163,7 @@ function buildPanel(){
   // Show only the editing fields that belong to the selected banner design.
   var kind=C.template||C.layout||"base";
   var isTicker=kind==="ticker";
-  var isSpeaker=["person","guest","split"].indexOf(kind)>=0;
+  var isSpeaker=["person","guest","split","sermon"].indexOf(kind)>=0;
   panel.querySelector(".banner-photos").style.display=isSpeaker?"block":"none";
   panel.querySelector(".banner-line2").style.display=isTicker?"none":"block";
   panel.querySelector(".banner-line3").style.display=isTicker?"none":"block";
@@ -976,14 +1172,14 @@ function buildPanel(){
   [".banner-line1",".banner-line2",".banner-line3"].forEach(function(sel,i){var box=panel.querySelector(sel);if(!box)return;var h=box.querySelector("h4");if(h)h.textContent=labels[i]||"Message";});
   var photoHeading=Array.prototype.find.call(panel.querySelectorAll("h4"),function(x){return x.textContent==="Speaker photos";});
   if(photoHeading){var photoBlock=photoHeading;while(photoBlock&&photoBlock.parentNode===panel&&photoBlock.nextElementSibling&&photoBlock.nextElementSibling.className.indexOf("hint")<0)photoBlock=photoBlock.nextElementSibling;}
-  var professional=["speaker","person","guest","lowerthird","scripture","fullscreen","split","ticker","countdown","giving"].indexOf(kind)>=0;
+  var professional=["speaker","guest","lowerthird","scripture","fullscreen","split","ticker","countdown","giving","sermon"].indexOf(kind)>=0;
   if(professional){[".banner-line1",".banner-line2",".banner-line3"].forEach(function(sel){var n=panel.querySelector(sel);if(n)n.style.display="none";});
-    [".sp-speaker-fields",".sp-scripture-fields",".sp-full-fields",".sp-ticker-fields",".sp-count-fields",".sp-giving-fields"].forEach(function(sel){var n=panel.querySelector(sel);if(n)n.style.display="none";});
-    var active={speaker:".sp-speaker-fields",person:".sp-speaker-fields",guest:".sp-speaker-fields",lowerthird:".sp-speaker-fields",split:".sp-speaker-fields",scripture:".sp-scripture-fields",fullscreen:".sp-full-fields",ticker:".sp-ticker-fields",countdown:".sp-count-fields",giving:".sp-giving-fields"}[kind];
+    [".sp-speaker-fields",".sp-sermon-fields",".sp-scripture-fields",".sp-full-fields",".sp-ticker-fields",".sp-count-fields",".sp-giving-fields"].forEach(function(sel){var n=panel.querySelector(sel);if(n)n.style.display="none";});
+    var active={sermon:".sp-sermon-fields",speaker:".sp-speaker-fields",guest:".sp-speaker-fields",lowerthird:".sp-speaker-fields",split:".sp-speaker-fields",scripture:".sp-scripture-fields",fullscreen:".sp-full-fields",ticker:".sp-ticker-fields",countdown:".sp-count-fields",giving:".sp-giving-fields"}[kind];
     var activeNode=active&&panel.querySelector(active);if(activeNode)activeNode.style.display="block";
-    panel.querySelector(".banner-photos").style.display=["speaker","person","guest","lowerthird","split"].indexOf(kind)>=0?"block":"none";
+    panel.querySelector(".banner-photos").style.display=["speaker","guest","split","sermon"].indexOf(kind)>=0?"block":"none";
     panel.querySelector(".sp-colour-fields").style.display="block";
-  }else{[".sp-speaker-fields",".sp-scripture-fields",".sp-full-fields",".sp-ticker-fields",".sp-count-fields",".sp-giving-fields",".sp-colour-fields"].forEach(function(sel){var n=panel.querySelector(sel);if(n)n.style.display="none";});}
+  }else{[".sp-speaker-fields",".sp-sermon-fields",".sp-scripture-fields",".sp-full-fields",".sp-ticker-fields",".sp-count-fields",".sp-giving-fields",".sp-colour-fields"].forEach(function(sel){var n=panel.querySelector(sel);if(n)n.style.display="none";});}
   panel.appendChild(el("div","hint","Each professional banner type has its own editing fields and dedicated layout. The selected banner's fields are shown here; shared animation and logo controls remain available below."));
   var controls=el("div","control-strip");
   controls.appendChild(g_btn("Preview draft","sec",function(){renderBanner();try{banner.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}}));
