@@ -272,6 +272,19 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,s
 .special-banner.sp-speaker,.special-banner.sp-speaker.sp-split{grid-template-columns:auto minmax(0,1fr) !important;}
 .special-banner .sp-speaker-photo{width:auto !important;height:100% !important;max-width:45% !important;min-height:0 !important;object-fit:contain !important;background:#fff;align-self:stretch;border-right:4px solid var(--sp-accent);}
 @media(max-width:620px){.special-banner.sp-speaker,.special-banner.sp-speaker.sp-split{grid-template-columns:auto minmax(0,1fr) !important;}}
+
+/* Photo box hugs the photo exactly: no border, padding or background gaps. */
+.banner.lay-tv .tvphoto{border:0 !important;padding:0 !important;background:transparent !important;overflow:hidden;line-height:0;}
+.banner.lay-tv .tvphoto img{margin:0 !important;padding:0 !important;border:0 !important;}
+.special-banner .sp-speaker-photo{background:transparent !important;border-right:0 !important;padding:0 !important;margin:0 !important;}
+
+/* PHOTO SIZE: fixed 4:5 slot at full banner height (like the reference). The whole photo is shown uncropped;
+   any leftover space is filled by a blurred copy of the same photo, so there are never empty gaps. */
+.ph-wrap{position:relative;overflow:hidden;aspect-ratio:4/5 !important;height:100% !important;width:auto !important;background:#dfe4ee !important;flex:0 0 auto;}
+div.banner .ph-wrap img.phbg{position:absolute !important;inset:0;width:100% !important;height:100% !important;max-width:none !important;object-fit:cover !important;filter:blur(12px);transform:scale(1.2);}
+div.banner .ph-wrap img.phfg{position:relative;z-index:1;display:block;width:100% !important;height:100% !important;max-width:none !important;object-fit:contain !important;}
+.special-banner .sp-photo-wrap{align-self:stretch;}
+.special-banner div.sp-speaker-photo{aspect-ratio:4/5;}
 </style>
 </head>
 <body>
@@ -407,9 +420,10 @@ function renderBanner(){
     if(isP){
       var ph=el("div","tvphoto");ph.style.height="calc("+sumH+" + clamp(14px,3vw,36px))";
       var plist=(C.photo&&C.photo.list&&C.photo.list.length)?C.photo.list:((C.photo&&C.photo.src)?[C.photo.src]:[]);
-      if(plist.length){var pim=el("img");pim.alt="photo";pim.src=plist[0];ph.appendChild(pim);
-        if(plist.length>1){var pi=0;pim.style.transition="opacity .5s";
-          phTimer=setInterval(function(){pim.style.opacity=0;setTimeout(function(){pi=(pi+1)%plist.length;pim.src=plist[pi];pim.style.opacity=1;},500);},Math.max(3,C.photo.secs||30)*1000);}}
+      ph.classList.add("ph-wrap");
+      if(plist.length){var pbg=el("img","phbg");pbg.alt="";pbg.src=plist[0];ph.appendChild(pbg);var pim=el("img","phfg");pim.alt="photo";pim.src=plist[0];ph.appendChild(pim);
+        if(plist.length>1){var pi=0;pim.style.transition="opacity .5s";pbg.style.transition="opacity .5s";
+          phTimer=setInterval(function(){pim.style.opacity=0;pbg.style.opacity=0;setTimeout(function(){pi=(pi+1)%plist.length;pim.src=plist[pi];pbg.src=plist[pi];pim.style.opacity=1;pbg.style.opacity=1;},500);},Math.max(3,C.photo.secs||30)*1000);}}
       else{ph.appendChild(el("div","ph0","Add photo in the editor"));}
       grid.appendChild(ph);}
     if(lgEl){lgEl.classList.add(isP?"tvlogo2":"tvlogo");grid.appendChild(lgEl);
@@ -486,7 +500,7 @@ function renderSpecialBanner(myGen){
   function logo(){if(C.logo&&C.logo.show&&C.logo.src){var im=el("img","sp-logo");im.src=C.logo.src;im.alt="Church logo";b.appendChild(im);}}
   if(kind==="speaker"||kind==="person"||kind==="guest"||kind==="lowerthird"||kind==="split"){
     b.classList.add("sp-speaker");if(kind==="split")b.classList.add("sp-split");
-    if(photo){var im=el("img","sp-speaker-photo");im.src=photo;im.alt=D.speakerName?"Photograph of "+D.speakerName:"Speaker photograph";b.appendChild(im);}else{var ph=node("div","sp-speaker-photo","ADD SPEAKER PHOTO");ph.style.cssText="display:grid;place-items:center;background:rgba(255,255,255,.15);font-weight:900;letter-spacing:.08em";b.appendChild(ph);}
+    if(photo){var pw=el("div","ph-wrap sp-photo-wrap");var pbg2=el("img","phbg");pbg2.alt="";pbg2.src=photo;var im=el("img","phfg");im.src=photo;im.alt=D.speakerName?"Photograph of "+D.speakerName:"Speaker photograph";pw.appendChild(pbg2);pw.appendChild(im);b.appendChild(pw);}else{var ph=node("div","sp-speaker-photo","ADD SPEAKER PHOTO");ph.style.cssText="display:grid;place-items:center;background:rgba(255,255,255,.15);font-weight:900;letter-spacing:.08em";b.appendChild(ph);}
     var copy=node("div","sp-speaker-copy");copy.appendChild(node("div","sp-kicker",D.speakerChurch||"NEW DISCIPLESHIP CHAPEL GITIRI"));copy.appendChild(node("div","sp-title",D.speakerName||"SPEAKER NAME"));copy.appendChild(node("div","sp-body",D.speakerTitle||"Speaker title / ministry"));if(D.speakerMessage)copy.appendChild(node("div","sp-church",D.speakerMessage));b.appendChild(copy);
   }else if(kind==="scripture"){
     b.classList.add("sp-scripture");b.appendChild(node("div","sp-kicker",D.scriptureBook||"TODAY'S SCRIPTURE"));b.appendChild(node("div","sp-title",D.scriptureText||"Enter the Bible verse text"));b.appendChild(node("div","sp-body",D.scriptureReference||"Book 1:1"));
