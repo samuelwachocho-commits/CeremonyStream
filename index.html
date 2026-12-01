@@ -265,6 +265,13 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,s
 @media(max-width:620px){
   .banner,.special-banner{width:100% !important;max-width:100% !important;height:145px !important;min-height:145px !important;max-height:145px !important;}
 }
+
+/* SPEAKER PHOTO: full banner height, natural width, whole photo visible (no crop, no stretch). */
+.banner.lay-tv .tvphoto{width:auto !important;background:#fff;}
+.banner.lay-tv .tvphoto img{height:100% !important;width:auto !important;max-width:none !important;aspect-ratio:auto !important;object-fit:contain !important;display:block;}
+.special-banner.sp-speaker,.special-banner.sp-speaker.sp-split{grid-template-columns:auto minmax(0,1fr) !important;}
+.special-banner .sp-speaker-photo{width:auto !important;height:100% !important;max-width:45% !important;min-height:0 !important;object-fit:contain !important;background:#fff;align-self:stretch;border-right:4px solid var(--sp-accent);}
+@media(max-width:620px){.special-banner.sp-speaker,.special-banner.sp-speaker.sp-split{grid-template-columns:auto minmax(0,1fr) !important;}}
 </style>
 </head>
 <body>
