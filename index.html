@@ -370,6 +370,21 @@ div.banner .ph-wrap img.phfg{position:relative;z-index:1;display:block;width:100
 .special-banner.cd-full.cd-preview .sp-logo{top:3%;height:16%}
 .special-banner.cd-full.has-logo .cd-copy{padding:18vh 0 0 !important}
 .special-banner.cd-full.cd-preview.has-logo .cd-copy{padding:18% 0 0 !important}
+
+/* LIVE: full-screen kinds (countdown, announcement, scripture) */
+.special-banner.full-live{position:fixed !important;inset:0;top:0 !important;z-index:99980;width:100vw !important;max-width:none !important;height:100vh !important;min-height:100vh !important;max-height:none !important;aspect-ratio:auto !important;border-radius:0 !important;margin:0 !important;box-shadow:none !important;padding:4vh 5vw !important;box-sizing:border-box}
+.full-live.sp-fullscreen .sp-kicker{font-size:clamp(14px,2.4vw,60px)}
+.full-live.sp-fullscreen .sp-title{font-size:clamp(28px,7.5vw,190px);line-height:1.05}
+.full-live.sp-fullscreen .sp-body{font-size:clamp(14px,3vw,80px)}
+.full-live.sp-fullscreen .sp-church{font-size:clamp(12px,2vw,50px)}
+.special-banner.sp-scripture.full-live{display:flex !important;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3vh}
+.full-live.sp-scripture .scr-ref{border:0;padding:0 !important;align-items:center;height:auto;flex:0 0 auto}
+.full-live.sp-scripture .scr-text{flex:1 1 auto;width:100%;justify-content:center;align-items:center;min-height:0}
+.full-live.sp-scripture .scr-k{font-size:clamp(12px,2vw,48px)}
+.full-live.sp-scripture .scr-r{font-size:clamp(24px,5.5vw,140px)}
+.full-live.sp-scripture .scr-t{font-size:clamp(18px,4.4vw,110px);line-height:1.3;text-align:center}
+
+.live-compact .banner,.live-compact .special-banner,.live-compact .banner.lay-card{max-width:none !important;width:100% !important;margin:0 !important}
 </style>
 </head>
 <body>
@@ -575,10 +590,25 @@ function renderBanner(){
   window.onresize=function(){L.forEach(fit);};
 }
 
+var FULLKINDS=["countdown","fullscreen","scripture"];
+function isFullKind(){return FULLKINDS.indexOf(C.template)>=0;}
+/* LIVE VIEW: every banner is compact (about 120px tall on a 1080p screen) and anchored to the bottom,
+   scaled automatically to the browser-source size, so no zooming is needed. Countdown, Announcement and
+   Scripture fill the whole screen instead. */
 function livePos(){
-  if(LIVE&&C.position==="bottom"){document.body.style.minHeight="100vh";document.body.style.display="flex";document.body.style.flexDirection="column";app.style.marginTop="auto";}
-  else{app.style.marginTop="";}
+  if(!LIVE)return;
+  var full=isFullKind();
+  document.documentElement.style.overflow="hidden";
+  var st=document.body.style;st.margin="0";st.padding="0";st.overflow="hidden";st.minHeight="100vh";st.height="100vh";st.display="flex";st.flexDirection="column";
+  document.body.classList.toggle("live-compact",!full);
+  if(full){st.justifyContent="flex-start";app.style.transform="";app.style.width="";app.style.marginTop="";return;}
+  var top=(C.position==="top");
+  var k=Math.min(window.innerWidth/1920,window.innerHeight/1080)*(120/153);
+  if(!(k>0))k=.8;
+  st.justifyContent=top?"flex-start":"flex-end";
+  app.style.width=(100/k)+"%";app.style.flex="0 0 auto";app.style.transformOrigin=top?"top left":"bottom left";app.style.transform="scale("+k+")";app.style.marginTop="";
 }
+window.addEventListener("resize",function(){livePos();});
 /* When the countdown reaches zero (live view only): remove the full-screen countdown and show the chosen banner over the camera. */
 function afterCountdown(){
   var D=C.details||{},k=D.afterTemplate||"none";
@@ -653,19 +683,19 @@ function renderSpecialBanner(myGen){
     var m5=add(c5,"srm-foot",[(D.sermonDate||nextSundayShort()),D.sermonTime||"9:00 AM & 11:00 AM",D.sermonVenue||"NEW DISCIPLESHIP CHAPEL GITIRI"].filter(Boolean).join("  •  "));
     b.appendChild(c5);pend.push([c5,[m1,m2,m3,m4,m5]]);
   }else if(kind==="scripture"){
-    b.classList.add("sp-scripture");
+    b.classList.add("sp-scripture");if(LIVE)b.classList.add("full-live");
     var r1=wrap("scr-ref");var k1=add(r1,"scr-k",D.scriptureBook||"TODAY'S SCRIPTURE"),k2=add(r1,"scr-r",D.scriptureReference||"Book 1:1");
     var r2=wrap("scr-text");var k3=add(r2,"scr-t",D.scriptureText||"Enter the Bible verse text");
     b.appendChild(r1);b.appendChild(r2);pend.push([r1,[k1,k2]]);pend.push([r2,[k3]]);
   }else if(kind==="fullscreen"){
-    b.classList.add("sp-fullscreen");
+    b.classList.add("sp-fullscreen");if(LIVE)b.classList.add("full-live");
     var c6=wrap("fs-copy");var f1=add(c6,"sp-kicker",D.announcementKicker||"NEW DISCIPLESHIP CHAPEL GITIRI"),f2=add(c6,"sp-title",D.announcementTitle||"YOUR ANNOUNCEMENT TITLE"),f3=add(c6,"sp-body",D.announcementBody||"Add supporting announcement details here"),els6=[f1,f2,f3];
     if(D.announcementFooter)els6.push(add(c6,"sp-church",D.announcementFooter));
     b.appendChild(c6);pend.push([c6,els6]);
   }else if(kind==="ticker"){
     b.classList.add("sp-ticker");b.appendChild(node("div","sp-ticker-label",D.tickerLabel||"ANNOUNCEMENT"));b.appendChild(node("div","sp-ticker-track",D.tickerText||C.l1.slides||"Welcome to New Discipleship Chapel Gitiri"));
   }else if(kind==="countdown"){
-    b.classList.add("sp-countdown","cd-full",LIVE?"cd-live":"cd-preview");
+    b.classList.add("sp-countdown","cd-full",LIVE?"cd-live":"cd-preview");if(LIVE)b.classList.add("full-live");
     var c7=wrap("cd-copy");var d1=add(c7,"sp-kicker",D.countdownHeading||"SERVICE STARTS IN"),clock=add(c7,"sp-countdown-clock","SET SERVICE TIME"),d3=add(c7,"sp-body",D.countdownFooter||"NEW DISCIPLESHIP CHAPEL GITIRI");
     b.appendChild(c7);pend.push([c7,[d1,clock,d3]]);
     var ended=false;
@@ -785,9 +815,19 @@ function g_btn(t,cls,fn){var b=el("button",cls||null,t);b.onclick=fn;return b;}
 function g_lab(t,input,cls){var l=el("label",cls||null,t);l.appendChild(input);return l;}
 function g_open(){if(gal)return;gal=el("div","gal");document.body.appendChild(gal);g_home();}
 function g_close(){if(gal){gal.remove();gal=null;}}
-function g_useMany(name,list,secs){
+var PHOTO_KINDS=["speaker","guest","split","sermon","person"];
+function g_useMany(name,list,secs,info){
   C.photo={src:list[0]||"",list:list,secs:secs||30,name:name};
-  if(C.layout!=="person"&&confirm("Switch the banner style to Person so the photo shows?")){C.layout="person";g_preset("person");}
+  C.details=C.details||{};var D=C.details;
+  /* Fill the person's details automatically; they stay editable in the banner editor before saving. */
+  if(info){
+    var nm=(info.name||name||"").trim(),ti=(info.title||"").trim(),ch=(info.church||"").trim();
+    D.speakerName=nm;D.speakerTitle=ti;if(ch)D.speakerChurch=ch;
+    D.sermonSpeaker=(ti?ti+" ":"")+nm;
+    if(C.template==="person"||(!C.template&&C.layout==="person")){C.l1=C.l1||{};C.l2=C.l2||{};C.l1.slides=nm;if(ti)C.l2.slides=ti;}
+  }
+  var isPhotoKind=PHOTO_KINDS.indexOf(C.template||"")>=0;
+  if(!isPhotoKind&&C.layout!=="person"&&confirm("Switch the banner style to Speaker photo so the photo shows?")){g_preset("person");}
   renderBanner();if(panel)rebuildPanel();g_close();
 }
 function g_proc(file){
@@ -811,12 +851,16 @@ function g_home(msg){
   gal.appendChild(g_btn("Close","sec",g_close));
   gal.appendChild(el("h3",null,"New folder"));
   var ni=el("input");ni.type="text";ni.placeholder="For example: Pastor Samuel";
-  gal.appendChild(g_lab("Name of the person or folder",ni));
+  gal.appendChild(g_lab("Name of the person",ni));
+  var ti0=el("input");ti0.type="text";ti0.placeholder="For example: Senior Pastor / Bishop / Guest Speaker";
+  gal.appendChild(g_lab("Title or position",ti0));
+  var ch0=el("input");ch0.type="text";ch0.value="NEW DISCIPLESHIP CHAPEL GITIRI";
+  gal.appendChild(g_lab("Church / ministry",ch0));
   var st=el("div","st",msg||"");
   gal.appendChild(g_btn("Create folder and open it",null,function(){
-    var n=ni.value.trim();if(!n){st.textContent="Type a name first.";return;}
+    var n=ni.value.trim();if(!n){st.textContent="Type the person's name first.";return;}
     var all=p_load(),k=g_slug(n);
-    if(!all[k]){all[k]={name:n,photos:[]};if(!p_store(all)){st.textContent="Could not save. The phone storage for this page is full.";return;}}
+    if(!all[k]){all[k]={name:n,title:ti0.value.trim(),church:ch0.value.trim(),photos:[]};if(!p_store(all)){st.textContent="Could not save. The phone storage for this page is full.";return;}}
     g_folder(k);}));
   gal.appendChild(st);
   gal.appendChild(el("h3",null,"Your folders"));
@@ -842,6 +886,14 @@ function g_folder(k,msg){
   gal.appendChild(g_btn("Back to folders","sec",function(){g_home();}));
   gal.appendChild(g_btn("Close","sec",g_close));
   var st=el("div","st",msg||"");
+  gal.appendChild(el("h3",null,"Details of this person (shown on the banner automatically)"));
+  var dn=el("input");dn.type="text";dn.value=fo.name||"";
+  var dt=el("input");dt.type="text";dt.value=fo.title||"";dt.placeholder="Title or position";
+  var dc=el("input");dc.type="text";dc.value=fo.church||"";
+  gal.appendChild(g_lab("Name",dn));gal.appendChild(g_lab("Title or position",dt));gal.appendChild(g_lab("Church / ministry",dc));
+  function saveInfo(){fo.name=dn.value.trim()||fo.name;fo.title=dt.value.trim();fo.church=dc.value.trim();all[k]=fo;p_store(all);}
+  [dn,dt,dc].forEach(function(i){i.onchange=saveInfo;});
+  gal.appendChild(g_btn("Save details","sec",function(){saveInfo();st.textContent="Details saved.";}));
   var fi=el("input");fi.type="file";fi.accept="image/*";fi.multiple=true;
   fi.onchange=async function(){
     var files=Array.prototype.slice.call(fi.files||[]);if(!files.length)return;
@@ -872,10 +924,12 @@ function g_folder(k,msg){
   var si=el("input");si.type="number";si.min=3;si.max=600;si.value=(C.photo&&C.photo.secs)||30;
   gal.appendChild(g_lab("Change photo every (seconds)",si));
   var st2=el("div","st","");
+  gal.appendChild(el("div","hint","When you use the photos, this person's name, title and church fill in on the banner automatically. You can still change them in the editor before saving."));
   gal.appendChild(g_btn("Use selected photos on banner",null,function(){
     var list=[];boxes.forEach(function(b,i){if(b.checked)list.push(fo.photos[i]);});
     if(!list.length){st2.textContent="Tick at least one photo first.";return;}
-    g_useMany(fo.name,list,Math.max(3,parseFloat(si.value)||30));}));
+    saveInfo();
+    g_useMany(fo.name,list,Math.max(3,parseFloat(si.value)||30),{name:fo.name,title:fo.title,church:fo.church});}));
   gal.appendChild(st2);
 }
 
@@ -951,7 +1005,7 @@ function buildPanel(){
   panel.appendChild(el("h4",null,"Speaker photos"));
   var gb=el("button",null,"Open speaker photo gallery");gb.onclick=g_open;panel.appendChild(gb);
   var rb=el("button","sec","Remove picture from banner");rb.onclick=function(){C.photo={src:""};renderBanner();};panel.appendChild(rb);
-  panel.appendChild(el("div","hint","Photos are saved in folders on this phone. Open the gallery to pick a saved photo or upload a new one. Person style: line 1 = name, line 2 = title or role, line 3 = bottom line."));
+  panel.appendChild(el("div","hint","Choose a saved person and their name, title and church fill in automatically (you can edit them below before saving). Photos are saved in folders on this phone. Open the gallery to pick a saved photo or upload a new one. Person style: line 1 = name, line 2 = title or role, line 3 = bottom line."));
   panel.appendChild(el("div","hint","Ticker style joins the messages of all three lines into one moving line."));
   var photoEnd=panel.children.length;groupPanelNodes(photoStart,photoEnd,"banner-fields banner-photos");
   var h;
